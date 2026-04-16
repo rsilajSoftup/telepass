@@ -1,0 +1,16 @@
+Telepass insurance purchase prediction — submission summary
+(Data: Telepass.xlsx, sheet "Insurance Quotes" + transaction aggregates from "Transactions")
+
+VALIDATION
+- 5-fold GroupKFold by client_id (same customer not in train and test simultaneously).
+- Primary metric: log loss (probability calibration). Secondary: ROC-AUC, average precision.
+
+RESULTS (mean ± std across folds)
+- Logistic regression:   log_loss=0.64073 ± 0.00552 | ROC-AUC=0.6979 | AP=0.4405
+- Decision tree:         log_loss=0.56722 ± 0.01666 | ROC-AUC=0.7833 | AP=0.5989
+- Random forest:         log_loss=0.55914 ± 0.00585 | ROC-AUC=0.7785 | AP=0.6006
+
+BEST MODEL (lowest mean CV log loss): random_forest
+
+See telepass_insurance_models.py for feature list, preprocessing, and model settings.
+CSV details: model_comparison_results.csv
